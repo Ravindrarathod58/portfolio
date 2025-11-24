@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ravindra | Full-Stack Developer Portfolio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --dark-bg: #f5f5fa;
+        --light-bg: #ffffff;
+        --dark-text: #1c1c1e;
+        --secondary-text: #636366;
+        --primary-color: #5856d6;
+        --accent-color: #34c759;
+        --card-bg: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+        --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+        font-family: var(--font-main);
+        min-height: 100vh;
+        padding-top: 70px;
+        overflow-x: hidden;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+      .container-fluid {
+        max-width: 1400px;
+        padding: 0 40px;
+      }
+      .section-padding {
+        padding: 30px;
+        background-color: var(--dark-bg);
+      }
+      .minimal-heading {
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-bottom: 4rem;
+        text-transform: capitalize;
+        font-size: 2.5rem;
+        display: inline-block;
+        letter-spacing: -0.5px;
+        position: relative;
+      }
+      .minimal-heading::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), #007aff);
+        border-radius: 2px;
+      }
+      .minimal-heading i {
+        color: var(--primary-color);
+        margin-right: 10px;
+      }
+      .navbar-custom {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+        border-bottom: none;
+        transition: all 0.3s ease;
+      }
+      .navbar-custom.scrolled {
+        background-color: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .navbar-brand {
+        color: var(--dark-text) !important;
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: -0.5px;
+        transition: transform 0.2s;
+      }
+      .navbar-brand:hover {
+        transform: scale(1.05);
+      }
+      .nav-link-custom {
+        color: var(--secondary-text) !important;
+        font-weight: 500;
+        padding: 8px 15px !important;
+        transition: all 0.3s;
+        border-radius: 8px;
+        position: relative;
+      }
+      .nav-link-custom::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background-color: var(--primary-color);
+        transition: width 0.3s;
+      }
+      .nav-link-custom:hover {
+        color: var(--dark-text) !important;
+        background-color: rgba(88, 86, 214, 0.05);
+      }
+      .nav-link-custom.active {
+        color: var(--primary-color) !important;
+        background-color: rgba(88, 86, 214, 0.1);
+        font-weight: 600;
+      }
+      #hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(135deg, #f5f5fa 0%, #ffffff 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      #hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(88, 86, 214, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 20s infinite ease-in-out;
+      }
+      #hero::after {
+        content: "";
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(52, 199, 89, 0.08) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 25s infinite ease-in-out reverse;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, 30px);
+        }
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      #hero .greeting {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: var(--secondary-text);
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+      #hero h1 {
+        font-size: 5.5rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-bottom: 1rem;
+        line-height: 1;
+        letter-spacing: -2px;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.2s forwards;
+      }
+      #hero .hero-subtitle {
+        color: var(--secondary-text);
+        font-weight: 400;
+        margin-bottom: 40px;
+        font-size: 1.8rem;
+        letter-spacing: 0;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.4s forwards;
+      }
+      .hero-buttons {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.6s forwards;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .scroll-indicator {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+      .cta-btn {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color) 0%,
+          #007aff 100%
+        );
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        font-weight: 600;
+        border-radius: 12px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(88, 86, 214, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1rem;
+      }
+      .cta-btn:hover {
+        background: linear-gradient(90deg, #4d4bc2 0%, #006fcc 100%);
+        box-shadow: 0 6px 20px rgba(88, 86, 214, 0.5);
+        transform: translateY(-2px);
+      }
+      .cta-btn:active {
+        transform: translateY(0);
+      }
+      .btn-secondary-outline {
+        color: var(--dark-text);
+        border: 2px solid #d1d1d6;
+        background-color: var(--light-bg);
+        padding: 14px 40px;
+        font-weight: 500;
+        border-radius: 12px;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-secondary-outline:hover {
+        background-color: #e5e5ea;
+        border-color: #a1a1a6;
+        transform: translateY(-2px);
+      }
+      .profile-img {
+        width: 100%;
+        max-width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        border: 10px solid var(--light-bg);
+        transition: transform 0.3s;
+      }
+      .profile-img:hover {
+        transform: scale(1.05);
+      }
+      #about .about-content {
+        background-color: var(--card-bg);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        text-align: left;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      #about .about-content:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+      }
+      #about .lead {
+        font-weight: 600;
+        font-size: 1.4rem;
+        color: var(--dark-text);
+        line-height: 1.5;
+      }
+      .stats-row {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e5e5ea;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        display: block;
+      }
+      .stat-label {
+        font-size: 0.9rem;
+        color: var(--secondary-text);
+        font-weight: 500;
+      }
+      .skills-category-card {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s;
+        height: 100%;
+        border: 1px solid transparent;
+      }
+      .skills-category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+        border-color: rgba(88, 86, 214, 0.1);
+      }
+      .skills-category-card h5 {
+        color: var(--dark-text);
+        font-weight: 600;
+        margin-bottom: 25px;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f2f2f7;
+      }
+      .skill-badge {
+        display: inline-block;
+        background-color: #f2f2f7;
+        color: var(--dark-text);
+        padding: 8px 16px;
+        margin: 6px 4px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid #e5e5ea;
+        transition: all 0.2s;
+      }
+      .skill-badge:hover {
+        background-color: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(88, 86, 214, 0.2);
+      }
+      .project-card {
+        background-color: var(--card-bg);
+        border: none;
+        border-radius: 20px;
+        transition: all 0.3s;
+        box-shadow: var(--shadow);
+        height: 100%;
+        overflow: hidden;
+      }
+      .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+      }
+      .project-card .card-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #007aff 100%
+        );
+        color: white;
+        font-weight: 600;
+        font-size: 1.25rem;
+        padding: 20px 25px;
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+      }
+      .project-card .card-body {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        background-color: #fcfcfc;
+      }
+      .tech-badge-project {
+        background-color: rgba(88, 86, 214, 0.1);
+        color: var(--primary-color);
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: 8px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        border: 1px solid rgba(88, 86, 214, 0.2);
+        transition: all 0.2s;
+      }
+      .tech-badge-project:hover {
+        background-color: var(--primary-color);
+        color: white;
+        transform: scale(1.05);
+      }
+      #contact-form .form-control {
+        border-radius: 12px;
+        border: 2px solid #e5e5ea;
+        box-shadow: none;
+        padding: 14px 18px;
+        background-color: var(--light-bg);
+        transition: all 0.3s;
+        font-size: 1rem;
+      }
+      #contact-form .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(88, 86, 214, 0.1);
+        background-color: var(--light-bg);
+        outline: none;
+      }
+      #contact-form .form-label {
+        font-weight: 600;
+        color: var(--dark-text);
+        margin-bottom: 8px;
+      }
+      #contact-form .p-5 {
+        background-color: var(--light-bg) !important;
+        border-radius: 20px;
+        box-shadow: var(--shadow) !important;
+      }
+      footer {
+        background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);
+        color: #8e8e93 !important;
+        padding: 60px 0 !important;
+        border-top: none !important;
+        margin-top: 80px;
+      }
+      footer p {
+        color: #8e8e93 !important;
+        margin-bottom: 1rem;
+      }
+      footer a {
+        color: #8e8e93 !important;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      footer a:hover {
+        color: var(--primary-color) !important;
+        background-color: rgba(88, 86, 214, 0.2);
+        transform: translateY(-3px);
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (max-width: 992px) {
+        #hero h1 {
+          font-size: 3.5rem;
+          letter-spacing: -1px;
+        }
+        #hero .hero-subtitle {
+          font-size: 1.3rem;
+        }
+        .section-padding {
+          padding: 80px 0;
+        }
+        .minimal-heading {
+          font-size: 2rem;
+        }
+        .profile-img {
+          max-width: 220px;
+          height: 220px;
+        }
+        .stat-number {
+          font-size: 2rem;
+        }
+        .container-fluid {
+          max-width: 100%;
+          padding: 0 20px;
+        }
+      }
+      @media (max-width: 576px) {
+        #hero h1 {
+          font-size: 2.5rem;
+        }
+        #hero .hero-subtitle {
+          font-size: 1.1rem;
+        }
+        .cta-btn,
+        .btn-secondary-outline {
+          padding: 12px 30px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#hero">RAVINDRA</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom active" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container-fluid">
+      <section id="hero">
+        <div class="row w-100">
+          <div class="col-lg-10 mx-auto text-center hero-content">
+            <p class="greeting">Hello, I'm</p>
+            <h1>Ravindra</h1>
+            <h4 class="hero-subtitle">Full-Stack Java & React Developer</h4>
+            <div
+              class="d-flex justify-content-center gap-3 flex-wrap hero-buttons"
+            >
+              <a href="#projects" class="btn cta-btn">
+                View My Work
+                <i
+                  data-lucide="arrow-right"
+                  style="width: 18px; height: 18px"
+                ></i>
+              </a>
+              <a href="#contact" class="btn btn-secondary-outline">
+                Get In Touch
+                <i data-lucide="mail" style="width: 18px; height: 18px"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <i
+            data-lucide="chevron-down"
+            style="width: 30px; height: 30px; color: var(--secondary-text)"
+          ></i>
+        </div>
+      </section>
+      <section id="about" class="section-padding">
+        <div class="text-center">
+          <h2 class="minimal-heading"><i data-lucide="user"></i>About Me</h2>
+        </div>
+        <div class="row justify-content-center align-items-center fade-in">
+          <div class="col-lg-4 text-center mb-5 mb-lg-0">
+            <img
+              src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=1931&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Ravindra Profile Picture"
+              class="profile-img"
+            />
+          </div>
+          <div class="col-lg-6">
+            <div class="about-content">
+              <p class="lead mb-3">
+                I am a dedicated Full-Stack Developer specializing in building
+                robust, high-performance web applications.
+              </p>
+              <p class="text-dark mb-3">
+                My core expertise lies in the Java/J2EE ecosystem, particularly
+                using Spring Boot for scalable backend services, complemented by
+                a strong foundation in modern frontend development with React.
+              </p>
+              <p class="text-secondary mb-4">
+                I thrive on integrating these technologies to deliver complete,
+                secure, and well-tested solutions, from database design (MySQL)
+                to deployment (Git, CI/CD, Firebase Hosting).
+              </p>
+              <div class="row stats-row">
+                <div class="col-4 stat-item">
+                  <span class="stat-number">4+</span>
+                  <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="col-4 stat-item">
+                  <span class="stat-number">15+</span>
+                  <span class="stat-label">Enterprise Projects</span>
+                </div>
+                <div class="col-4 stat-item">
+                  <span class="stat-number">95%</span>
+                  <span class="stat-label">Code Coverage Goal</span>
+                </div>
+              </div>
+              <a
+                href="path/to/resume.pdf"
+                target="_blank"
+                class="btn cta-btn mt-4"
+                style="
+                  background: linear-gradient(
+                    90deg,
+                    var(--accent-color) 0%,
+                    #34c759 100%
+                  );
+                  box-shadow: 0 4px 15px rgba(52, 199, 89, 0.3);
+                "
+              >
+                Download Resume
+                <i data-lucide="download" style="width: 16px; height: 16px"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="section-padding text-center">
+        <div class="text-center">
+          <h2 class="minimal-heading">
+            <i data-lucide="zap"></i>Technical Toolbox
+          </h2>
+        </div>
+        <div class="row g-4 justify-content-center fade-in">
+          <div class="col-md-4">
+            <div class="skills-category-card h-100">
+              <h5>
+                <i data-lucide="package" style="width: 22px; height: 22px"></i>
+                Backend & Core
+              </h5>
+              <div id="skills-list-core" class="text-start"></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="skills-category-card h-100">
+              <h5>
+                <i data-lucide="monitor" style="width: 22px; height: 22px"></i>
+                Frontend & UI
+              </h5>
+              <div id="skills-list-frameworks" class="text-start"></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="skills-category-card h-100">
+              <h5>
+                <i data-lucide="settings" style="width: 22px; height: 22px"></i>
+                DevOps & Data
+              </h5>
+              <div id="skills-list-tools" class="text-start"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="projects"
+        class="section-padding"
+        style="background-color: var(--light-bg)"
+      >
+        <div class="text-center">
+          <h2 class="minimal-heading">
+            <i data-lucide="code"></i>Featured Work
+          </h2>
+        </div>
+        <div id="projects-grid" class="row g-5 fade-in"></div>
+      </section>
+      <section id="contact" class="section-padding">
+        <div class="text-center">
+          <h2 class="minimal-heading">
+            <i data-lucide="send"></i>Let's Collaborate
+          </h2>
+        </div>
+        <div class="row justify-content-center fade-in">
+          <div class="col-lg-7">
+            <p
+              class="text-center text-secondary mb-5"
+              style="font-size: 1.1rem"
+            >
+              I am currently available for new projects and challenging roles.
+              Send a detailed message and I will get back to you promptly.
+            </p>
+            <form id="contact-form" class="p-5 rounded shadow">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label for="inputName" class="form-label">Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="inputName"
+                    placeholder="John Smith"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="inputEmail" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="inputEmail"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label for="inputSubject" class="form-label">Subject</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="inputSubject"
+                    placeholder="Project Inquiry"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label for="inputMessage" class="form-label">Message</label>
+                  <textarea
+                    class="form-control"
+                    id="inputMessage"
+                    rows="6"
+                    placeholder="Tell me about your project..."
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn cta-btn w-100 mt-3">
+                    Send Message
+                    <i data-lucide="send" style="width: 16px; height: 16px"></i>
+                  </button>
+                </div>
+                <div
+                  id="form-message"
+                  class="col-12 mt-4 text-center small"
+                  style="display: none"
+                ></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <footer class="text-center">
+        <div class="container-fluid">
+          <p class="mb-2" style="font-size: 1rem">
+            Crafted with passion by Ravindra © 2024
+          </p>
+          <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="#" title="GitHub Profile" aria-label="GitHub">
+              <i data-lucide="github" style="width: 20px; height: 20px"></i>
+            </a>
+            <a href="#" title="LinkedIn Profile" aria-label="LinkedIn">
+              <i data-lucide="linkedin" style="width: 20px; height: 20px"></i>
+            </a>
+            <a href="#" title="Email Me" aria-label="Email">
+              <i data-lucide="mail" style="width: 20px; height: 20px"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      lucide.createIcons();
+      const projectData = [
+        {
+          id: 1,
+          title: "Enterprise Resource Planner (ERP)",
+          tech: ["Spring Boot", "J2EE", "MySQL", "React", "REST API"],
+          description:
+            "Designed and developed a scalable modular ERP system for managing inventory, payroll, and reporting, featuring robust security and microservices architecture.",
+          link: "#",
+        },
+        {
+          id: 2,
+          title: "E-commerce React Storefront",
+          tech: [
+            "React",
+            "Tailwind CSS",
+            "Node.js",
+            "Firebase Hosting",
+            "Bootstrap",
+          ],
+          description:
+            "Built a high-performance, responsive e-commerce application front-end, integrated with a RESTful backend and hosted on a fast modern platform.",
+          link: "#",
+        },
+        {
+          id: 3,
+          title: "CI/CD Pipeline Automation",
+          tech: ["Git", "CI/CD", "Docker (Conceptual)", "Node.js", "MySQL"],
+          description:
+            "Implemented automated build, test, and deployment pipelines to accelerate feature delivery and ensure quality across development and staging environments.",
+          link: "#",
+        },
+        {
+          id: 4,
+          title: "Full-Stack Project Management Tool",
+          tech: ["Java", "Spring Boot", "React", "HTML", "CSS", "MySQL"],
+          description:
+            "A comprehensive tool for team collaboration, task tracking, and progress reporting, demonstrating full-stack expertise from database to UI.",
+          link: "#",
+        },
+      ];
+      const skillsData = {
+        core: [
+          "Java (Core)",
+          "J2EE",
+          "Spring Boot (Microservices)",
+          "Node.js",
+          "REST APIs",
+          "MySQL",
+          "Data Modeling",
+          "Object-Oriented Design",
+        ],
+        frameworks: [
+          "React",
+          "JavaScript (ES6+)",
+          "HTML5 (Semantic)",
+          "CSS3",
+          "Tailwind CSS",
+          "Bootstrap",
+          "Responsive Design",
+          "Redux (Conceptual)",
+        ],
+        tools: [
+          "Git/GitHub",
+          "CI/CD (Jenkins/GitHub Actions)",
+          "Firebase Hosting",
+          "Testing (JUnit, Mockito)",
+          "VS Code / IntelliJ",
+          "Problem Solving",
+          "Debugging",
+        ],
+      };
+      function renderSkills() {
+        const categoryMap = {
+          core: "skills-list-core",
+          frameworks: "skills-list-frameworks",
+          tools: "skills-list-tools",
+        };
+        for (const category in skillsData) {
+          const container = document.getElementById(categoryMap[category]);
+          if (container) {
+            container.innerHTML = skillsData[category]
+              .map((skill) => `<span class="skill-badge">${skill}</span>`)
+              .join("");
+          }
+        }
+      }
+      function renderProjects() {
+        const grid = document.getElementById("projects-grid");
+        if (!grid) return;
+        grid.innerHTML = projectData
+          .map((project) => {
+            const techBadges = project.tech
+              .map((tech) => `<span class="tech-badge-project">${tech}</span>`)
+              .join("");
+            return `
+            <div class="col-lg-6 col-md-6">
+              <div class="card project-card h-100 fade-in">
+                <div class="card-header">${project.title}</div>
+                <div class="card-body">
+                  <p class="card-text text-secondary mb-4">${project.description}</p>
+                  <div class="d-flex flex-wrap mb-3">
+                    ${techBadges}
+                  </div>
+                  <div class="mt-auto">
+                    <a href="${project.link}" class="btn cta-btn btn-sm" style="padding: 10px 20px;">
+                      View Project 
+                      <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+        lucide.createIcons();
+      }
+      function setupScrollFadeIn() {
+        const fadeElements = document.querySelectorAll(".fade-in");
+        const observer = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          }
+        );
+        fadeElements.forEach((el) => observer.observe(el));
+      }
+      function setupNavbarScroll() {
+        const navbar = document.querySelector(".navbar-custom");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+          } else {
+            navbar.classList.remove("scrolled");
+          }
+        });
+      }
+      function setupSmoothScrolling() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href");
+            document.querySelector(targetId).scrollIntoView({
+              behavior: "smooth",
+            });
+            if (window.innerWidth < 992) {
+              const navbarToggler = document.querySelector(".navbar-toggler");
+              const navbarCollapse = document.getElementById("navbarNav");
+              if (navbarCollapse.classList.contains("show")) {
+                new bootstrap.Collapse(navbarCollapse).hide();
+              }
+            }
+          });
+        });
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        renderSkills();
+        renderProjects();
+        setupScrollFadeIn();
+        setupNavbarScroll();
+        setupSmoothScrolling();
+      });
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const formMessage = document.getElementById("form-message");
+          formMessage.style.display = "block";
+          formMessage.className = "col-12 mt-4 text-center small text-success";
+          formMessage.innerHTML =
+            "Thank you for your message! I will get back to you shortly.";
+          this.reset();
+          setTimeout(() => {
+            formMessage.style.display = "none";
+          }, 5000);
+        });
+    </script>
+  </body>
+</html>
